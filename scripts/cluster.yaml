@@ -1,0 +1,29 @@
+apiVersion: eksctl.io/v1alpha5
+kind: ClusterConfig
+metadata:
+  name: eks-cluster
+  region: us-west-2
+  version: "1.30"
+vpc:
+  id: vpc-00db749a596c7c665
+  securityGroup: "sg-0b6034846d4aef8a3"
+  subnets:
+    private:
+      us-west-2a: { id: subnet-0b805a8c5f49e5ad5 }
+      us-west-2b: { id: subnet-0983219decec52882 }
+  clusterEndpoints:
+    publicAccess: true
+    privateAccess: true
+iam:
+  serviceRoleARN: "arn:aws:iam::022354978156:role/EksClusterRole"
+  withOIDC: true
+managedNodeGroups:
+  - name: eks-nodes
+    minSize: 2
+    maxSize: 2
+    desiredCapacity: 2
+    volumeSize: 20
+    privateNetworking: true
+    instanceType: t3.medium
+    iam:
+      instanceRoleARN: arn:aws:iam::022354978156:role/EksNodeRole

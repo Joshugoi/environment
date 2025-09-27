@@ -1,0 +1,33 @@
+apiVersion: v1
+clusters:
+- cluster:
+    certificate-authority-data: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSURCVENDQWUyZ0F3SUJBZ0lJWmVtYUczU1Uvb1l3RFFZSktvWklodmNOQVFFTEJRQXdGVEVUTUJFR0ExVUUKQXhNS2EzVmlaWEp1WlhSbGN6QWVGdzB5TlRBNU1qVXdNalU1TWpCYUZ3MHpOVEE1TWpNd016QTBNakJhTUJVeApFekFSQmdOVkJBTVRDbXQxWW1WeWJtVjBaWE13Z2dFaU1BMEdDU3FHU0liM0RRRUJBUVVBQTRJQkR3QXdnZ0VLCkFvSUJBUUR4RGNGaFJvYjQ1MHk4T3JscXlESm5UWUZpb1hCT0VhYUxYaVZrQkVWeDBkdEJtQ3E0SjBtOTlYL24KT2lzRjdscC9ITEpVMFVOSXR2NVNIZGMybGJJbEljZ0plbEJTbm1Rd0U0dWNhVlBSbUFOVWl0bGZPRHZOSjdqZgpiVmdFaDliVkl1d1VOOGJrdE9yMU5IRlE0aTBXQUs1Y1hlaTM4ZUJEQVdISklibHd0VmNDSFhNamdCdHRXQTdrClRBbmlSYkQzdFhTU3NIejV6MWJhRE9jZnJCeXlyZUZ4Y2cveDRaQ2krM09CYTFZZmZDOVZmQmgvYm9VdnVHK3cKdlVpZHc3UnIveXdnblVrT3FocVRSa2c3RGc4SENMS3o2S2ZBUFdkNGltTUcvSmNJZjU5RkVyeDkyUkhsWjJObApLWFpndWtIQkNseC8zKy8zUGlKK2xnbVY3Zyt6QWdNQkFBR2pXVEJYTUE0R0ExVWREd0VCL3dRRUF3SUNwREFQCkJnTlZIUk1CQWY4RUJUQURBUUgvTUIwR0ExVWREZ1FXQkJRcVNUSVhnSG5yQ2d6c0ZiSk1QZ1BWcXcrcW5qQVYKQmdOVkhSRUVEakFNZ2dwcmRXSmxjbTVsZEdWek1BMEdDU3FHU0liM0RRRUJDd1VBQTRJQkFRQWJ6Nm5vQnhkdwpuVFRHR0NNNENzRUprUDNzMlRFN1h2ZldnTkdzQncxYTJ5U01ZK3hJSjh4VjNXeG9BR0pzMTYrVUFmTDJtZlBIClBzYjBscmIxdGh5aTE5TldQTUlGYXJkQVdneXRSTXVEZEYrTzBlV1hhN3NFV3ZTN1g1MVk2Y3RjU3A3R1V5dUQKa3pxNzQxZFJ0UmRQMFVtaDVKUi9wdDh1RFQzL0Y5SGp6N1gyb2tTV1hMcHloNTZtVEFFbWQvS0xrdlEvNHUxbQpMVkJ2TTBRaWZ6ekNDc3Z2RndsaTlwbFdLcTFraEl2L3VyazIvKzI2M1AxbFJnSE9maW1JK3pQNGV4QjM2NzlUCkpsZnVoZW1OQVdjaXhWMUFCSDFIWGdsT3FmNXNRbXlZNXJ2NGd6YnJQVDFhWmZJTTgwTlA3VFp1TWhrcjI4NUsKb21ncytYMk9PNGFPCi0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
+    server: https://B5E40076F722AF9BF1783779B86A3C8A.sk1.us-west-2.eks.amazonaws.com
+  name: eks-cluster.us-west-2.eksctl.io
+contexts:
+- context:
+    cluster: eks-cluster.us-west-2.eksctl.io
+    user: i-0be6f17d3168a3979@eks-cluster.us-west-2.eksctl.io
+  name: i-0be6f17d3168a3979@eks-cluster.us-west-2.eksctl.io
+current-context: i-0be6f17d3168a3979@eks-cluster.us-west-2.eksctl.io
+kind: Config
+preferences: {}
+users:
+- name: i-0be6f17d3168a3979@eks-cluster.us-west-2.eksctl.io
+  user:
+    exec:
+      apiVersion: client.authentication.k8s.io/v1beta1
+      args:
+      - eks
+      - get-token
+      - --output
+      - json
+      - --cluster-name
+      - eks-cluster
+      - --region
+      - us-west-2
+      command: aws
+      env:
+      - name: AWS_STS_REGIONAL_ENDPOINTS
+        value: regional
+      provideClusterInfo: false
