@@ -1,66 +1,105 @@
-# Capstone-2-Appointment-Scheduler-App
+# Capstone 2: Hair Salon Appointment Scheduler: CI/CD on AWS 
 
+<h2>Project Overview</h2>
+This project involved the completion, testing, and full CI/CD pipeline implementation for an existing Python/Django hair salon appointment scheduler application. The primary goal was to establish a robust, scalable, and fully containerized deployment on Amazon Web Services (AWS).
 
-<h2>Project Title: Cloud-Based Hair Salon Appointment Scheduler (In Progress) </h2>
-
-Overview:
-
-This project involves the development and deployment of a hair salon appointment scheduler application on AWS. As a cloud developer at AnyCompany Web Consultancy, I took over an existing codebase (Python/Django) to complete its development, implement robust testing, and establish a full CI/CD pipeline for containerized deployment on AWS.
-
-Key Goals & Responsibilities:
-
-- Completing the build and enhancement of a hair salon appointment scheduler application.
-- Developing and integrated unit tests to ensure code quality and application reliability.
-- Establishing a continuous integration and continuous delivery (CI/CD) pipeline using AWS CodeBuild and AWS CodePipeline.
-- Containerizing the application using Docker and managed container images with Amazon ECR.
-- Deploying and managing the application on a Kubernetes cluster managed by Amazon EKS.
-- Implementing an Application Load Balancer (ALB) to improve application scalability and availability.
-- Addressing application issues, deployed updates, and implemented rollback strategies.
-
-Technical Highlights:
-
-- Programming Languages & Frameworks: Python, Django
-- Cloud Platform: Amazon Web Services (AWS)
-- CI/CD: AWS CodeBuild, AWS CodePipeline
-- Containerization: Docker, Amazon Elastic Container Registry (ECR)
-- Orchestration: Amazon Elastic Kubernetes Service (EKS)
-- Load Balancing: AWS Application Load Balancer (ALB)
-- Testing: Unit Testing (within Django)
-- Databases (Mentioned in Architecture): Amazon RDS, Amazon DynamoDB (Note: Explicitly mention if you directly interacted with these in your tasks)
-
-<h2>Real-World Usage Scenario</h2>
-
-The AnyCompany Web Consultancy's Hair Salon Appointment Scheduler application is designed to streamline the process for customers to book appointments and select services at their favorite hair salon. In a real-world setting, a customer would typically access the application through the salon's website or a dedicated mobile app.
-
-Here's how a customer might use the application:
-
-1. Browse Services: Upon opening the application, the customer can easily view a comprehensive list of available hair services offered by the salon (e.g., haircuts, coloring, styling, treatments). Each service would likely have a brief description and potentially pricing information.
-
-2. Check Availability: The customer can then navigate to a calendar or booking interface to check the availability of stylists and appointment slots for their desired service(s) on specific dates and times. The application would display real-time availability, preventing double bookings and ensuring convenience.
-
-3. Select a Stylist (Optional): Depending on the salon's configuration, customers might have the option to choose a specific stylist for their appointment based on their preferences or previous experiences.
-
-4. Book Appointment: Once the customer finds a suitable time slot and service (and stylist, if applicable), they can proceed to book the appointment. This would typically involve providing their contact information (name, phone number, email) and confirming the booking details.
-
-5. Receive Confirmation: After successfully booking, the customer would receive an immediate confirmation, usually via email and potentially SMS, containing the appointment details (date, time, service, stylist, salon address).
-
-6. Manage Appointments: The application may also allow customers to manage their upcoming appointments. This could include the ability to view, reschedule (subject to salon policies), or cancel appointments directly through the platform.
-
-7. Receive Reminders: To reduce no-shows, the application could be configured to send automated reminders to customers leading up to their scheduled appointment.
-
-
-In essence, this application aims to provide a user-friendly and efficient way for hair salon customers to manage their appointments online, enhancing convenience and improving the overall booking experience. It eliminates the need for phone calls and manual scheduling, empowering customers to book services at their convenience, 24/7.
-
-
-<h2>Lessons Learned: Briefly mention any key learnings or challenges you overcame during this project.<h2>
-
-
-
-
-
-
-# Architecture Diagram
+## Architecture Diagram
 ![capestone2](https://github.com/user-attachments/assets/31ec4321-8caf-4fde-8788-0ab05b40a6f8)
+
+
+## Key Technologies Stack ⚙️
+
+| Component | Technology |
+| :--- | :--- |
+| **Platform** | AWS (Amazon Web Services) |
+| **Application** | Python 3, Django |
+| **Containerization** | Docker, Amazon ECR |
+| **Orchestration** | Amazon EKS (Kubernetes) |
+| **CI/CD Pipeline** | AWS CodePipeline, AWS CodeBuild |
+| **Networking** | Application Load Balancer (ALB) |
+
+
+## Key Achievements & Responsibilities
+- Code Completion & Quality: Finalized application features and integrated unit testing to ensure code reliability.
+
+- Containerization: Developed Dockerfiles and pushed standardized images to Amazon ECR.
+
+- CI/CD Implementation: Established a fully automated pipeline using AWS CodePipeline and AWS CodeBuild for continuous integration and deployment.
+
+- Orchestration & Scaling: Deployed and managed the application as a scalable service on an Amazon EKS cluster, fronted by an Application Load Balancer (ALB).
+
+- Operational Readiness: Implemented practices for deploying updates, addressing application issues, and executing rollback strategies.
+
+
+## Real-World Usage Scenario
+The application provides a seamless, 24/7 self-service booking experience for customers:
+
+1. Browse & Select: Customers view services, check stylist availability, and select desired time slots.
+
+2. Book & Confirm: After booking, the customer receives immediate confirmation via email/SMS.
+
+3. Manage: Customers can view, reschedule, or cancel upcoming appointments directly through the platform.
+
+This automation enhances the customer experience and eliminates the need for manual scheduling and phone calls for the salon staff.
+
+## 📸 Project Screenshots (Proof of Deployment)
+
+### 1. Source & Artifact Management
+
+AWS CodeCommit Repository - A view of the AWS CodeCommit repository, showing the organized codebase, including the Dockerfile for containerization and the manifests directory containing Kubernetes YAML configurations.
+
+<img width="1512" height="982" alt="Screenshot 2025-09-26 at 11 57 38 AM" src="https://github.com/user-attachments/assets/ae4f1b70-e563-42ad-ba9a-147891dc0370" />
+
+---
+
+Amazon ECR Repositories - The Amazon ECR private registry, confirming that the standardized Docker image (containers-image-repository) is ready for deployment.
+
+<img width="1512" height="982" alt="Screenshot 2025-09-26 at 11 59 31 AM" src="https://github.com/user-attachments/assets/c6f75d22-3f21-4cfa-8021-7bc7201d13f3" />
+
+---
+
+Amazon ECR Image Tags - A look inside the ECR repository, showing the version-controlled images with their unique tags, pushed automatically by the CI/CD pipeline.
+
+<img width="1512" height="982" alt="Screenshot 2025-09-26 at 11 59 36 AM" src="https://github.com/user-attachments/assets/31d10088-24e9-4a0e-94a2-f7d9fc58d256" />
+
+---
+
+### 2. CI/CD Pipeline Automation
+
+AWS CodePipeline - The primary visualization of the automated CI/CD pipeline (Source → UnitTest → BuildImage → DeployPods) in AWS CodePipeline, demonstrating the sequential flow where the BuildImage stage is currently running. The fully successful pipeline view, indicating that the application code has been pulled, tested, containerized, and deployed to the EKS cluster without failure.
+
+<img width="1512" height="982" alt="Screenshot 2025-09-26 at 11 57 20 AM" src="https://github.com/user-attachments/assets/32b46e6e-3c81-4b4f-8506-160fda8908fc" />
+
+---
+
+AWS CodeBuild Projects - The AWS CodeBuild console, confirming the successful execution of individual build projects responsible for running tests (UnitTest), creating the Docker image (BuildImage), and pushing the final deployment to Kubernetes (DeployPods).
+
+<img width="1512" height="982" alt="Screenshot 2025-09-26 at 11 58 35 AM" src="https://github.com/user-attachments/assets/3e2ce2a3-8ead-4d5b-897d-9e3f8cf526a0" />
+
+---
+
+### 3. Kubernetes Orchestration
+
+Amazon EKS Cluster - The Amazon EKS console, confirming the active status and health of the eks-cluster. This cluster serves as the resilient, scalable environment hosting the Django application.
+
+<img width="1512" height="982" alt="Screenshot 2025-09-26 at 11 59 52 AM" src="https://github.com/user-attachments/assets/63132a3f-40b6-49ef-a5f1-b61baf920837" />
+
+## 🧠 Lessons Learned & Challenges
+This project highlighted the complexities of managing modern, containerized deployments.
+
+📈 Lessons Learned
+- EKS/Kubernetes Fundamentals: Gained critical hands-on experience writing and troubleshooting Kubernetes manifest files (Deployments, Services, Ingress) for a production environment.
+
+- Immutable Infrastructure: Reinforced the importance of using Docker and ECR to ensure the environment packaged and deployed by CodeBuild is identical to the one running in EKS.
+
+- Pipeline Efficiency: Learned to optimize CodeBuild stages to reduce build times, focusing on effective caching of dependencies.
+
+🚧 Challenges Faced
+- EKS Ingress/ALB Integration: The most significant challenge was correctly configuring the Application Load Balancer (ALB) Ingress Controller within EKS to route external traffic to the correct service ports and paths, requiring detailed study of Kubernetes annotations.
+
+ - Database Connectivity: Ensuring consistent and secure connection between the EKS Pods and the external Amazon RDS database instances (mentioned in architecture) required careful configuration of VPC security groups and EKS network policies.
+
+ - Rollback Strategy: Initially, rollbacks were manual. Implementing automated rollback triggers within CodePipeline based on deployment health checks proved complex but essential for a truly resilient pipeline.
 
 
 
