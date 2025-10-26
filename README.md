@@ -4,8 +4,12 @@
 This project involved the completion, testing, and full CI/CD pipeline implementation for an existing Python/Django hair salon appointment scheduler application. The primary goal was to establish a robust, scalable, and fully containerized deployment on Amazon Web Services (AWS).
 
 ## Architecture Diagram
-![capestone2](https://github.com/user-attachments/assets/31ec4321-8caf-4fde-8788-0ab05b40a6f8)
 
+<img width="1215" height="591" alt="architecture diagram" src="https://github.com/user-attachments/assets/215a48bc-ef17-4f5e-8892-17d8d98e49ca" />
+
+### Image description
+
+The developer makes updates to application code using an AWS supported IDE. They then push the code changes to a Git repository. This initiates a new CI/CD pipeline in AWS CodePipeline, which uses AWS CodeBuild to run unit tests and build the container image for the project. The image is pushed to Amazon ECR. After the image is pushed to Amazon ECR, the final step in the CI/CD pipeline deploys the project to the Amazon EKS cluster. The application frontend runs on containers, and the application is backed by two database services: Amazon Relational Database Service (Amazon RDS) and Amazon DynamoDB.
 
 ## Key Technologies Stack ⚙️
 
